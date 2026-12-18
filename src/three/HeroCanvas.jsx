@@ -24,6 +24,7 @@ export default function HeroCanvas({
   const isLaptop = tier === 'laptop';
   const isTablet = tier === 'tablet';
   const isMobile = tier === 'mobile';
+  const isPortraitTablet = isTablet && deviceTier.width < 1024;
 
   // Quality tiers matching PORTFOLIO_PROMPT.md (keep network & orbits on >=768px so split-screen laptops look rich)
   const starCount = isDesktop ? 1300 : isLaptop ? 850 : isTablet ? 500 : 280;
@@ -39,10 +40,29 @@ export default function HeroCanvas({
   const showOrbitPlanets = !isMobile;
   const showWebglBeam = !isMobile;
 
-  // Position planet cleanly on the right on desktop/laptop/tablet, centered lower on mobile
-  const planetPos = isMobile ? [0, -0.22, -0.8] : isTablet ? [1.35, 0.28, -0.2] : [1.85, 0.38, -0.1];
-  const portalPos = isMobile ? [0, -2.02, -0.6] : isTablet ? [1.35, -1.9, 1.15] : [1.85, -1.92, 1.48];
-  const planetScale = isMobile ? 0.76 : isTablet ? 0.86 : 1.02;
+  // Keep >=1024px desktop/laptop placement pixel-identical; place mobile & portrait tablet (<1024px) planet cleanly below the text block
+  const planetPos = isMobile
+    ? [0, -1.35, -0.75]
+    : isPortraitTablet
+      ? [0, -1.08, -0.35]
+      : isTablet
+        ? [1.35, 0.28, -0.2]
+        : [1.85, 0.38, -0.1];
+  const portalPos = isMobile
+    ? [0, -2.42, -0.6]
+    : isPortraitTablet
+      ? [0, -2.52, 0.45]
+      : isTablet
+        ? [1.35, -1.9, 1.15]
+        : [1.85, -1.92, 1.48];
+  const planetScale = isMobile
+    ? 0.56
+    : isPortraitTablet
+      ? 0.62
+      : isTablet
+        ? 0.86
+        : 1.02;
+  const orbitScale = isPortraitTablet ? 0.72 : 1;
 
   return (
     <Canvas
@@ -99,6 +119,7 @@ export default function HeroCanvas({
       {showOrbitPlanets ? (
         <OrbitNavPlanets
           position={planetPos}
+          scale={orbitScale}
           onNavigateSection={onNavigateSection}
         />
       ) : null}

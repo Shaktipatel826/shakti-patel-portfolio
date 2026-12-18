@@ -24,7 +24,7 @@ export function HeroSection({ lenis, deviceTier, webglSupported, activeSection =
       id="home"
       ref={sectionRef}
       aria-label="Hero"
-      className="relative flex min-h-[clamp(580px,calc(100svh-4rem),1040px)] items-center overflow-hidden py-4 sm:py-6 xl:py-10"
+      className="relative flex min-h-[clamp(580px,calc(100svh-4rem),1040px)] items-start pt-5 pb-[250px] sm:pt-6 sm:pb-[270px] md:pt-8 md:pb-[360px] lg:items-center lg:py-6 xl:py-10 overflow-hidden"
     >
       {/* Full-bleed WebGL Planet Universe (or static CSS/SVG fallback) */}
       <div className="absolute inset-0 z-[2]">
@@ -42,19 +42,19 @@ export function HeroSection({ lenis, deviceTier, webglSupported, activeSection =
           <HeroFallback accentHex={accentHex} />
         )}
 
-        {/* Mobile tier: simple CSS light beam rising upward from portal center */}
+        {/* Mobile tier: simple CSS light beam rising upward from lower portal center */}
         {useWebGL && deviceTier.tier === 'mobile' ? (
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-[14%] left-1/2 h-44 w-2 -translate-x-1/2 rounded-full bg-gradient-to-t from-cyan-300/85 via-sky-400/40 to-transparent blur-[2px]"
+            className="pointer-events-none absolute bottom-[4%] left-1/2 h-24 w-1.5 -translate-x-1/2 rounded-full bg-gradient-to-t from-cyan-300/85 via-sky-400/40 to-transparent blur-[2px]"
           />
         ) : null}
       </div>
 
-      {/* Left-side readability scrim (pointer-events-none so 3D canvas remains interactive) */}
+      {/* Readability scrim: top-down on mobile/tablet (<lg), left-column only on desktop (lg+) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-full bg-gradient-to-r from-[#050B1F]/92 via-[#050B1F]/70 to-transparent lg:w-[56%]"
+        className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-[72%] bg-gradient-to-b from-[#050B1F]/95 via-[#050B1F]/80 to-transparent lg:inset-y-0 lg:right-auto lg:h-auto lg:w-[56%] lg:bg-gradient-to-r lg:from-[#050B1F]/92 lg:via-[#050B1F]/70 lg:to-transparent"
       />
       <div
         aria-hidden="true"
@@ -117,9 +117,10 @@ export function HeroSection({ lenis, deviceTier, webglSupported, activeSection =
           </div>
 
           {/* Actions & Social links */}
-          <div className="pointer-events-auto mt-4 xl:mt-6 flex flex-wrap items-center gap-3">
+          <div className="pointer-events-auto mt-4 xl:mt-6 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 sm:gap-3">
             <GlowButton
               variant="primary"
+              className="w-full sm:w-auto"
               onClick={() => scrollToSection('projects', lenis)}
             >
               Explore My Work
@@ -128,6 +129,7 @@ export function HeroSection({ lenis, deviceTier, webglSupported, activeSection =
             {IDENTITY.hasResume ? (
               <GlowButton
                 variant="secondary"
+                className="w-full sm:w-auto"
                 href={IDENTITY.resumePath}
                 download="Shakti_Patel_Resume.pdf"
               >
@@ -137,6 +139,7 @@ export function HeroSection({ lenis, deviceTier, webglSupported, activeSection =
             ) : (
               <GlowButton
                 variant="secondary"
+                className="w-full sm:w-auto"
                 disabled
                 disabledReason="Resume PDF not added to /public/resume.pdf yet"
               >
@@ -145,7 +148,7 @@ export function HeroSection({ lenis, deviceTier, webglSupported, activeSection =
               </GlowButton>
             )}
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center justify-center sm:justify-start gap-2 pt-0.5 sm:pt-0">
               <a
                 href={IDENTITY.links.github}
                 target="_blank"
@@ -179,7 +182,7 @@ export function HeroSection({ lenis, deviceTier, webglSupported, activeSection =
           <button
             type="button"
             onClick={() => scrollToSection('about', lenis)}
-            className="pointer-events-auto mt-5 inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.24em] text-slate-400 uppercase transition-colors hover:text-cyan-300"
+            className="pointer-events-auto mt-4 sm:mt-5 flex w-full items-center justify-center sm:inline-flex sm:w-auto sm:justify-start gap-2 font-mono text-[11px] tracking-[0.24em] text-slate-400 uppercase transition-colors hover:text-cyan-300"
           >
             <ArrowDown className="h-3.5 w-3.5 text-cyan-400 animate-bounce" />
             <span>SCROLL TO EXPLORE</span>

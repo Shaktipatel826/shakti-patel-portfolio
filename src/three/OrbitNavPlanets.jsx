@@ -153,9 +153,9 @@ function OrbitingNavPlanet({ planet, onSelect }) {
   );
 }
 
-export function OrbitNavPlanets({ position = [1.85, 0.38, -0.1], onNavigateSection }) {
+export function OrbitNavPlanets({ position = [1.85, 0.38, -0.1], scale = 1, onNavigateSection }) {
   return (
-    <group position={position}>
+    <group position={position} scale={scale}>
       {HERO_ORBIT_PLANETS.map((planet) => (
         <OrbitingNavPlanet
           key={planet.id}

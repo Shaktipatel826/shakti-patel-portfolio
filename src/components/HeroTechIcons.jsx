@@ -19,7 +19,7 @@ const ICON_MAP = {
 export function HeroTechIcons() {
   return (
     <div
-      className="mt-5 flex flex-wrap items-center gap-3 sm:gap-4"
+      className="mt-4 sm:mt-5 grid grid-cols-5 gap-1.5 sm:flex sm:flex-wrap sm:items-center sm:gap-4"
       role="list"
       aria-label="Core technologies"
     >
@@ -32,9 +32,9 @@ export function HeroTechIcons() {
           <div
             key={item.id}
             role="listitem"
-            className="group flex flex-col items-center gap-1.5"
+            className="group flex flex-col items-center gap-1 sm:gap-1.5"
           >
-            <div className="relative flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-[#060F26]/85 shadow-[0_0_20px_rgba(0,229,255,0.12)] transition-transform duration-300 group-hover:scale-110 group-hover:shadow-[0_0_28px_rgba(0,229,255,0.34)]">
+            <div className="relative flex h-10 w-10 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-[#060F26]/85 shadow-[0_0_20px_rgba(0,229,255,0.12)] transition-transform duration-300 group-hover:scale-110 group-hover:shadow-[0_0_28px_rgba(0,229,255,0.34)]">
               {/* Animated dashed HUD reticle ring on hover */}
               <span
                 aria-hidden="true"
@@ -43,15 +43,15 @@ export function HeroTechIcons() {
               {/* Inner solid hairline */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-1.5 rounded-full border border-blue-400/25"
+                className="pointer-events-none absolute inset-1 sm:inset-1.5 rounded-full border border-blue-400/25"
               />
               <Icon
                 aria-hidden="true"
-                className="relative z-10 h-5 w-5 sm:h-6 sm:w-6 transition-transform duration-300 group-hover:scale-110"
+                className="relative z-10 h-4 w-4 sm:h-6 sm:w-6 transition-transform duration-300 group-hover:scale-110"
                 style={{ color }}
               />
             </div>
-            <span className="font-mono text-[9px] sm:text-[10px] tracking-[0.14em] text-slate-300 uppercase transition-colors group-hover:text-cyan-200">
+            <span className="text-center font-mono text-[8px] sm:text-[10px] tracking-[0.04em] sm:tracking-[0.14em] text-slate-300 uppercase transition-colors group-hover:text-cyan-200">
               {item.label}
             </span>
           </div>
