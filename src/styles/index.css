@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  --color-space-base: #050B1F;
+  --color-space-deep: #030714;
+  --color-space-panel: #08122E;
+  --color-cyber-cyan: #00E5FF;
+  --color-electric-blue: #3B82F6;
+  --color-violet-accent: #8B5CF6;
+  --color-hud-text: #E6F1FF;
+  --color-hud-muted: #94A3B8;
+
+  --font-display: "Orbitron", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #050B1F;
+    color: #E6F1FF;
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #050B1F;
+    background-image:
+      radial-gradient(circle at 80% 15%, rgba(37, 99, 235, 0.14), transparent 42%),
+      radial-gradient(circle at 18% 72%, rgba(0, 229, 255, 0.08), transparent 45%),
+      radial-gradient(circle at 55% 50%, rgba(139, 92, 246, 0.05), transparent 55%);
+    color: #E6F1FF;
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid #00E5FF;
+    outline-offset: 3px;
+  }
+}
+
+/* Subtle cosmic grid & HUD helpers */
+.hud-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(0, 229, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 229, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.hud-text-glow {
+  text-shadow: 0 0 24px rgba(0, 229, 255, 0.35), 0 0 48px rgba(59, 130, 246, 0.2);
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #08122E;
+  border: 1px solid #00E5FF;
+  color: #E6F1FF;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+.hud-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 229, 255, 0.4) rgba(5, 11, 31, 0.6);
+}
+
+.hud-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.hud-scroll::-webkit-scrollbar-track {
+  background: rgba(5, 11, 31, 0.6);
+  border-radius: 9999px;
+}
+
+.hud-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 229, 255, 0.38);
+  border-radius: 9999px;
+}
+
+.hud-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 229, 255, 0.65);
+}
+
+@keyframes projectFloatA {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes projectFloatB {
+  0%, 100% {
+    transform: translateY(-4px);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+@keyframes projectFloatC {
+  0%, 100% {
+    transform: translateY(2px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
